@@ -1,0 +1,14 @@
+{"asOf":"2026-12-19T11:35:00-06:00","games":[
+{"id":"1a-d2","div":"1A Division II","note":"six-man","t":"2026-12-16T11:00:00-06:00","a":["Motley County","13-1",38],"b":["Strawn","12-2",46]},
+{"id":"1a-d1","div":"1A Division I","note":"six-man","t":"2026-12-16T14:00:00-06:00","a":["Jayton","13-1",64],"b":["Gordon","13-0",84]},
+{"id":"2a-d2","div":"2A Division II","t":"2026-12-16T19:00:00-06:00","a":["Windthorst","14-1",40],"b":["Bremond","15-0",24]},
+{"id":"3a-d2","div":"3A Division II","t":"2026-12-17T11:00:00-06:00","a":["Canadian","12-3",21],"b":["Jefferson","14-1",72]},
+{"id":"2a-d1","div":"2A Division I","t":"2026-12-17T15:00:00-06:00","a":["Muenster","14-1",28],"b":["Shiner","15-0",24]},
+{"id":"3a-d1","div":"3A Division I","t":"2026-12-17T19:00:00-06:00","a":["Gunter","14-1",10],"b":["Columbus","15-0",14]},
+{"id":"5a-d2","div":"5A Division II","t":"2026-12-18T11:00:00-06:00","a":["Mansfield Timberview","15-0",54],"b":["Fort Bend Crawford","14-1",55]},
+{"id":"4a-d2","div":"4A Division II","t":"2026-12-18T15:00:00-06:00","a":["Brock","14-1",41],"b":["Robinson","13-2",0]},
+{"id":"6a-d2","div":"6A Division II","t":"2026-12-18T19:00:00-06:00","a":["North Crowley","15-0",24],"b":["C.E. King","14-1",41]},
+{"id":"5a-d1","div":"5A Division I","t":"2026-12-19T11:00:00-06:00","a":["Frisco Lone Star","15-0",null],"b":["Smithson Valley","14-0",null]},
+{"id":"4a-d1","div":"4A Division I","t":"2026-12-19T15:00:00-06:00","a":["Lindale","15-0",null],"b":["Stephenville","15-0",null]},
+{"id":"6a-d1","div":"6A Division I","t":"2026-12-19T19:00:00-06:00","a":["Allen","15-0",null],"b":["Katy","15-0",null]}
+]}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UIL Texas State Championship Assistant</title>
+<meta name="claude:search" content="A guide to the 2026 UIL Texas high school football state championships. Shows all 12 title games with kickoff times and results, plus a recruiting board of committed and uncommitted players. Filter by offense, defense or position on a football field diagram and open any player for ratings, stats and offers.">
+<meta name="description" content="Kickoff times, results and a recruiting board for all 24 teams in the 2026 UIL Texas football state championships.">
+<meta name="theme-color" content="#0f4a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f4a2c'/%3E%3Ccircle cx='11' cy='20' r='5.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M18 7l8 8m0-8l-8 8' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <h1><a href="#/games">Texas State Championship Assistant</a></h1>
+    <div class="search" role="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      <input id="q" type="search" autocomplete="off" aria-label="Search players, teams and colleges" placeholder="Try “uncommitted QB” or “Baylor”">
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="Sections">
+    <a href="#/games" data-tab="games">Games</a>
+    <a href="#/committed" data-tab="committed">Committed <span id="nC"></span></a>
+    <a href="#/uncommitted" data-tab="uncommitted">Uncommitted <span id="nU"></span></a>
+  </nav>
+</header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap">
+  <p>Recruiting data comes from public <a href="https://247sports.com/season/2027-football/recruitrankings/?InstitutionGroup=highschool&amp;State=TX">247Sports</a> profiles for the classes of 2027, 2028 and 2029. Not every player on a roster has one. Schedule from the <a href="https://www.uiltexas.org/football/state/football-state-championships-broadcast-information">UIL</a>, results from <a href="https://www.maxpreps.com/tx/football/playoffs/">MaxPreps</a>.</p>
+  <p>Last updated <span id="asof"></span>. This is an independent fan site, not affiliated with the UIL or 247Sports.</p>
+</footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<noscript><p class="wrap">This site needs JavaScript to show games and players.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
