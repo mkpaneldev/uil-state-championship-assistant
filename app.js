@@ -61,15 +61,20 @@ function viewGames() {
 }
 
 /* ---------- board ---------- */
-const SPOTS = [['CB',9,25],['S',50,9],['LB',50,24],['DL',40,39],['Edge',74,39],
+const SPOTS = [['CB',9,25],['S',50,6],['LB',50,25],['DL',40,39],['Edge',74,39],
   ['OT',24,57],['IOL',50,57],['TE',76,57],['WR',9,68],['QB',50,74],['RB',66,88],['ATH',90,84],['LS',22,90]];
 const O = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/></svg>', X = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7l26 26M33 7L7 33"/></svg>', A = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6l15 27H5z" stroke-linejoin="round"/></svg>';
 const kind = p => ['ATH', 'LS'].includes(p) ? 's' : ['CB', 'S', 'LB', 'DL', 'Edge'].includes(p) ? 'x' : 'o';
+// The field is seen from behind the offense: things farther away (small v) are smaller and closer together.
+const near = v => 1 / (1 + (1 - v / 100) * .3), far = near(0);
+const at = (u, v) => [50 + (u - 50) * near(v) * 1.1, 100 - (1 - near(v)) / (1 - far) * 93];
+const quad = (u1, v1, u2, v2) => [[u1, v1], [u2, v1], [u2, v2], [u1, v2]].map(([u, v]) => at(u, v).map(n => n.toFixed(2)).join()).join(' ');
 const lines = (() => {
   let s = '';
-  for (let i = 0; i <= 10; i++) { const y = 48 + (i - 5) * 13; s += `<path d="M0 ${y}H100" stroke="#fff" stroke-opacity="${i === 5 ? .75 : .22}" stroke-width="${i === 5 ? .7 : .35}"/>`; }
-  for (let y = -17; y < 105; y += 2.6) s += `<path d="M34 ${y}h1.6M64.4 ${y}h1.6" stroke="#fff" stroke-opacity=".3" stroke-width=".35"/>`;
-  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+  for (let i = 0; i < 12; i++) { const v = -17 + i * 13; s += `<polygon points="${quad(-12, Math.max(v, 0), 112, Math.max(v + 13, 0))}" fill="${i % 2 ? '#1a6b40' : '#13572f'}"/>`; }
+  for (let i = 0; i < 12; i++) { const v = -4 + i * 13; if (v > 0) s += `<polygon points="${quad(-12, v - .25, 112, v + (i === 4 ? .9 : .25))}" fill="#fff" fill-opacity="${i === 4 ? .9 : .38}"/>`; }
+  for (let v = 1; v < 102; v += 2.6) for (const u of [35, 62]) s += `<polygon points="${quad(u, v, u + 3, v + .4)}" fill="#fff" fill-opacity=".45"/>`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${s}</svg><i class="lights"></i>`;
 })();
 const blank = () => ({side: '', pos: '', team: '', cls: '', sort: 'rating'});
 let f = blank(), tab = 'games', list = [];
@@ -92,8 +97,8 @@ function viewBoard() {
   const dirty = f.side || f.pos || f.team || f.cls;
   main.innerHTML = `<div class="board"><div class="pick">
     <div class="seg" role="group" aria-label="Side of the ball">${[['', 'All'], ['offense', 'Offense'], ['defense', 'Defense']].map(([v, t]) => `<button data-side="${v}" aria-pressed="${f.side === v}">${t} ${pool.filter(p => onSide(p, v)).length}</button>`).join('')}</div>
-    <div class="field ${f.side ? 'only-' + f.side : ''}" role="group" aria-label="Filter by position">${lines}${SPOTS.map(([p, x, y]) => { const n = pool.filter(z => z.pos === p).length, k = kind(p);
-      return `<button class="spot ${k}" style="left:${x}%;top:${y}%" data-pos="${p}" aria-pressed="${f.pos === p}" aria-label="${POS1[p]}, ${plural(n, 'player')}" ${n ? '' : 'disabled'}>${k === 'x' ? X : k === 'o' ? O : A}<span>${p} <b>${n}</b></span></button>`; }).join('')}</div>
+    <div class="field ${f.side ? 'only-' + f.side : ''}" role="group" aria-label="Filter by position">${lines}${SPOTS.map(([p, x, y]) => { const n = pool.filter(z => z.pos === p).length, k = kind(p), [l, t] = at(x, y);
+      return `<button class="spot ${k}" style="left:${l.toFixed(1)}%;top:${t.toFixed(1)}%;--s:${(.25 + .8 * near(y)).toFixed(2)}" data-pos="${p}" aria-pressed="${f.pos === p}" aria-label="${POS1[p]}, ${plural(n, 'player')}" ${n ? '' : 'disabled'}>${k === 'x' ? X : k === 'o' ? O : A}<span>${p} <b>${n}</b></span></button>`; }).join('')}</div>
   </div><div>
     <div class="filters"><label>Team<select data-f="team">${opt('', 'All teams', f.team)}${teams.map(t => opt(t, t, f.team)).join('')}</select></label>
       <label>Class<select data-f="cls">${opt('', 'All classes', f.cls)}${[2027, 2028, 2029].map(c => opt(c, c, f.cls)).join('')}</select></label>
@@ -128,7 +133,7 @@ const rk = v => v ? '#' + v : '–';
 function playerSheet(p) {
   const m = matchup(p.team), i = list.indexOf(p);
   const rate = (n, v, st, r) => `<tr><th scope="row">${n} ${stars(st)}</th><td>${v}</td><td>${rk(r[0])}</td><td>${rk(r[1])}</td><td>${rk(r[2])}</td></tr>`;
-  return `<div class="hd ${p.side}"><div class="ctl">${i >= 0 && list.length > 1 ? `<button data-go="${list[(i - 1 + list.length) % list.length].id}">Previous</button><button data-go="${list[(i + 1) % list.length].id}">Next</button>` : ''}<button class="x" data-close>Close</button></div>
+  return `<div class="hd ${p.side}" data-pos-label="${p.pos}"><div class="ctl">${i >= 0 && list.length > 1 ? `<button data-go="${list[(i - 1 + list.length) % list.length].id}">Previous</button><button data-go="${list[(i + 1) % list.length].id}">Next</button>` : ''}<button class="x" data-close>Close</button></div>
     <h2 id="sheetTitle" tabindex="-1" autofocus>${esc(p.name)}</h2><p>${POS1[p.pos]}, ${p.ht}, ${p.wt} lb. Class of ${p.cls}.</p></div>
   <div class="bd">
     <section class="stat">${isC(p) ? `<strong>${esc(p.college)}</strong>${p.status} ${new Date(p.date + 'T12:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'})}` : `<strong>Uncommitted</strong>${p.offers.length ? plural(p.offers.length, 'offer') + ' listed on 247Sports' : 'No offers listed on 247Sports'}`}</section>
